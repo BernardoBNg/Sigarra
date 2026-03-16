@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ICBAS - Bernardo Alexandre Batista Ng</title>
+    <style>
+        :root {
+            --bg-page: #FFFFFF;
+            --header-bar: #fff;
+            --header-border: #E5E7EB;
+            --blue-line: #003366;
+            <title>Mobile Student Profile - Aura Portal</title>
+            --breadcrumb-bg: #F2F2F2;
+            --title-border: #003366;
+                    --bg-white: #fff;
+                    --bg-light-grey: #f4f4f4;
+                    --border-grey: #e0e0e0;
+                    --border-blue: #4ea1ff;
+                    --border-light-blue: #cbe6ff;
+                    --text-black: #000;
+                    --text-grey: #666;
+                    --text-dark-grey: #333;
+                    --accent-blue: #4ea1ff;
+                    --accent-dark-blue: #003366;
+                    --accent-yellow: #ffcc00;
+                    --footer-link: #003366;
+            line-height: 1.4;
+        }
+                    background: var(--bg-white);
+            background: var(--header-bar);
+            border-bottom: 1px solid var(--header-border);
+                    font-size: 16px;
+            align-items: center;
+            position: relative;
+                    font-family: Arial, Helvetica, system-ui, sans-serif;
+                    color: var(--text-black);
+            z-index: 2;
+        }
+                    max-width: 480px;
+            margin-left: 8px;
+            margin-right: 12px;
+            width: 32px;
+            height: 32px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .header-logo {
+            display: flex;
+            align-items: center;
+            margin-right: 16px;
+        }
+        .header-logo-img {
+            width: 40px;
+            height: 40px;
+            margin-right: 8px;
+        }
+        .header-center {
+            flex: 1;
+            display: flex;
+            justify-content: flex-end;
+            align-items: center;
+            font-size: 13px;
+            color: #222;
+        }
+        .header-center span {
+            text-transform: lowercase;
+            margin: 0 8px;
+        }
+        .header-center .divider {
+            border-left: 1px solid #ccc;
+            height: 16px;
+            margin: 0 8px;
+        }
+        .header-bg-graphic {
+            position: absolute;
+            right: 0;
+            top: 0;
+            height: 100%;
+            width: 120px;
+            background: url('https://i.imgur.com/8QZQw1B.png') no-repeat right center;
+            background-size: cover;
+            z-index: 1;
+        }
+        .header-icons {
+            display: flex;
+            align-items: center;
+            position: absolute;
+            right: 16px;
+            top: 8px;
+            z-index: 3;
+        }
+        .header-icon {
+            margin: 0 4px;
+            width: 20px;
+            height: 20px;
+        }
+        .header-profile-thumb {
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            margin: 0 4px;
+        }
+        .header-menu-rect {
+            background: #fff;
+            border-radius: 4px;
+            border: 1px solid #eee;
+            padding: 2px 4px;
+            display: flex;
+            align-items: center;
+        }
+        /* Breadcrumbs */
+        .breadcrumb-bar {
+            width: 100%;
+            background: var(--breadcrumb-bg);
+            border-bottom: 1px solid var(--header-border);
+            font-size: 13px;
+            padding: 8px 16px;
+        }
+        .breadcrumb-bar b {
+            font-weight: bold;
+        }
+        /* Title */
+        .title-block {
+            width: 100%;
+            border-top: 2px solid var(--title-border);
+            border-bottom: 2px solid var(--title-border);
+            font-family: 'Georgia', serif;
+            font-size: 22px;
+            font-weight: bold;
+            color: var(--text-black);
+            padding: 16px 16px 12px 16px;
+            margin: 0;
+            text-align: left;
+        }
+        /* Profile */
+        .profile-area {
+            display: flex;
+            align-items: flex-start;
+            padding: 16px;
+        }
+        .profile-photo-container {
+            position: relative;
+            width: 120px;
+            height: 160px;
+        }
+        .profile-photo {
+            width: 120px;
+            height: 160px;
+            object-fit: cover;
+            border-radius: 8px;
+            border: 1px solid #ccc;
+        }
+        .profile-edit-icon {
+            position: absolute;
+            left: 6px;
+            bottom: 6px;
+            width: 24px;
+            height: 24px;
+            background: #fff;
+            border-radius: 4px;
+            border: 1px solid #eee;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .profile-info {
+            margin-left: 16px;
+            flex: 1;
+        }
+        .profile-name-row {
+            display: flex;
+            align-items: center;
+            margin-bottom: 4px;
+        }
+        .profile-name {
+            font-family: 'Georgia', serif;
+            font-weight: bold;
+            font-size: 18px;
+            color: #222;
+        }
+        .profile-doc-icon {
+            width: 20px;
+            height: 20px;
+            margin-left: 8px;
+        }
+        .profile-id {
+            font-size: 13px;
+            color: var(--link-blue);
+            text-decoration: underline;
+            margin-bottom: 4px;
+            cursor: pointer;
+        }
+        .profile-email-row {
+            display: flex;
+            align-items: center;
+            margin-bottom: 4px;
+        }
+        .profile-email-label {
+            font-size: 13px;
+            color: #222;
+            margin-right: 4px;
+        }
+        .profile-email {
+            font-size: 13px;
+            color: var(--link-blue);
+            text-decoration: underline;
+            margin-right: 8px;
+        }
+        .profile-info-icon {
+            width: 18px;
+            height: 18px;
+            background: #003366;
+            color: #fff;
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            font-weight: bold;
+        }
+        /* Data Boxes */
+        .data-box {
+            background: var(--data-box-bg);
+            border-radius: 8px;
+            margin: 16px;
+            padding: 0;
+            box-shadow: 0 1px 2px rgba(0,0,0,0.03);
+        }
+        .data-header {
+            display: flex;
+            align-items: center;
+            background: var(--data-header-bg);
+            border-radius: 8px 8px 0 0;
+            padding: 10px 16px;
+            font-weight: bold;
+            font-size: 15px;
+            color: #222;
+        }
+        .data-header-bracket {
+            display: inline-block;
+            width: 24px;
+            height: 24px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            text-align: center;
+            margin-right: 8px;
+            font-size: 16px;
+            color: #222;
+        }
+        .data-header-title {
+            font-weight: bold;
+        }
+        .data-program-header {
+            display: flex;
+            align-items: center;
+            background: #fff;
+            padding: 10px 16px 4px 16px;
+            font-weight: bold;
+            font-size: 15px;
+            color: #222;
+            border-bottom: 1px solid #ccc;
+        }
+        .data-program-header span {
+            text-decoration: underline;
+        }
+        .data-program-doc-icon {
+            width: 20px;
+            height: 20px;
+            margin-left: 8px;
+        }
+        .data-subheader {
+            background: #fff;
+            font-family: 'Georgia', serif;
+            font-size: 13px;
+            color: #222;
+            padding: 4px 16px 8px 16px;
+        }
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+            background: var(--data-box-bg);
+        }
+        .data-table td {
+            padding: 8px 16px;
+            font-size: 13px;
+        }
+        .data-label {
+            font-weight: bold;
+            text-align: right;
+            color: #222;
+            width: 50%;
+            border-right: 1px solid #ccc;
+        }
+        .data-value {
+            text-align: left;
+            color: #222;
+            width: 50%;
+        }
+        /* Footer */
+        .footer {
+            width: 100%;
+            border-top: 2px solid var(--footer-border);
+            padding: 16px;
+            font-size: 12px;
+            color: var(--footer-text);
+            background: #fff;
+            margin-top: 32px;
+        }
+        .footer a {
+            color: var(--footer-link);
+            font-weight: bold;
+            text-decoration: underline;
+        }
+        .footer .pipe {
+            color: #888;
+            margin: 0 6px;
+        }
+        /* Banner (Top Navigation) */
+        .banner-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        .banner-strip {
+            background: var(--header-dark);
+            height: 48px;
+        }
+        .banner-accent {
+            height: 3px;
+            background: var(--accent-line);
+        }
+        .banner-cell {
+            padding: 0 18px;
+            vertical-align: middle;
+        }
+        .banner-hamburger {
+            width: 32px;
+            text-align: left;
+        }
+        .banner-logo {
+            font-weight: bold;
+            font-size: 1.2rem;
+            color: var(--accent-green);
+        }
+        .banner-utility {
+            text-align: right;
+            font-size: 11px;
+            color: var(--text-secondary);
+        }
+        /* Breadcrumb Strip */
+        .breadcrumb-strip {
+            width: 100%;
+            height: 30px;
+            background: var(--header-light);
+            border-bottom: 1px solid var(--border-line);
+        }
+        .breadcrumb-cell {
+            padding: 0 18px;
+            font-size: 12px;
+            color: var(--text-secondary);
+        }
+        .breadcrumb-path a {
+            color: var(--accent-green);
+            text-decoration: underline;
+            font-weight: normal;
+        }
+        /* Title Block */
+        .title-block {
+            width: 100vw;
+            background: #f7f7f7;
+            color: #222;
+            font-weight: bold;
+            font-size: 20px;
+            padding: 15px 18px;
+            border-top: 1px solid var(--border-line);
+            border-bottom: 1px solid var(--border-line);
+            margin: 0;
+        }
+        /* Profile Card */
+        .profile-table {
+            width: 100%;
+            margin-top: 18px;
+            margin-bottom: 18px;
+        }
+        .profile-photo-cell {
+            width: 180px;
+            vertical-align: top;
+        }
+        .profile-photo-container {
+            position: relative;
+            width: 180px;
+        }
+        .profile-photo {
+            width: 180px;
+            height: 220px;
+            object-fit: cover;
+            border: 1px solid var(--border-line);
+        }
+        .edit-icon {
+            position: absolute;
+            bottom: 5px;
+            left: 5px;
+            width: 16px;
+            height: 16px;
+            background: #fff;
+            border-radius: 2px;
+            border: 1px solid #ccc;
+        }
+        .profile-info-cell {
+            vertical-align: top;
+            padding-left: 18px;
+        }
+        .profile-name {
+            font-weight: bold;
+            font-size: 1.1rem;
+            margin-bottom: 4px;
+        }
+        .profile-id {
+            font-size: 12px;
+            color: var(--accent-green);
+            text-decoration: underline;
+            margin-bottom: 8px;
+        }
+        .profile-email {
+            font-size: 13px;
+            color: var(--accent-green);
+            margin-bottom: 12px;
+        }
+        /* Data Boxes (Tables) */
+        .data-box {
+            width: 100%;
+            margin-bottom: 24px;
+            border: 1px solid var(--border-line);
+            border-radius: 0;
+            background: var(--bg-card);
+            border-collapse: collapse;
+        }
+        .data-header {
+            background: var(--header-dark);
+            color: var(--accent-green);
+            font-weight: bold;
+            font-size: 14px;
+            height: 32px;
+        }
+        .data-header-bracket {
+            display: inline-block;
+            width: 24px;
+            text-align: center;
+            background: #222;
+            color: #fff;
+            margin-right: 8px;
+            border-radius: 2px;
+        }
+        .data-subheader {
+            background: var(--header-light);
+            color: var(--text-secondary);
+            font-size: 12px;
+            height: 24px;
+            padding-left: 32px;
+        }
+        .data-row {
+            height: 28px;
+        }
+        .data-label {
+            font-weight: bold;
+            text-align: right;
+            color: var(--text-secondary);
+            padding-right: 12px;
+            border-right: 1px solid var(--border-line);
+            width: 50%;
+        }
+        .data-value {
+            text-align: left;
+            color: var(--text-primary);
+            padding-left: 12px;
+            width: 50%;
+        }
+        /* Footer */
+        footer {
+            margin-top: 30px;
+            padding: 20px 18px;
+            border-top: 1px solid var(--border-line);
+            font-size: 11px;
+            color: var(--text-secondary);
+            text-align: left;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Banner (Top Navigation) -->
+    <!-- Top Navigation Header -->
+    <div class="header-bar">
+        <div class="header-hamburger">
+            <svg width="24" height="24" viewBox="0 0 24 24"><rect y="4" width="24" height="2" fill="#000"/><rect y="11" width="24" height="2" fill="#000"/><rect y="18" width="24" height="2" fill="#000"/></svg>
+        </div>
+        <div class="header-logo">
+            <img class="header-logo-img" src="https://i.imgur.com/0yQbQkT.png" alt="U.Porto Logo">
+        </div>
+        <div class="header-center">
+            <span>english</span>
+            <span class="divider"></span>
+            <span>ajuda</span>
+        </div>
+        <div class="header-bg-graphic"></div>
+        <div class="header-icons">
+            <img class="header-icon" src="https://cdn-icons-png.flaticon.com/512/565/565547.png" alt="Padlock">
+            <img class="header-profile-thumb" src="your-image-url-here.jpg" alt="Student Thumb">
+            <div class="header-menu-rect">
+                <svg width="16" height="16" viewBox="0 0 16 16"><circle cx="8" cy="3" r="1.5" fill="#000"/><circle cx="8" cy="8" r="1.5" fill="#000"/><circle cx="8" cy="13" r="1.5" fill="#000"/></svg>
+            </div>
+        </div>
+    </div>
+
+    <!-- Breadcrumb Trail -->
+    <div class="breadcrumb-bar">
+        <b>Você está em:</b> Início &gt; Estudantes &gt; Bernardo Alexandre Batista Ng
+    </div>
+
+    <!-- Main Page Title -->
+    <div class="title-block">
+        Bernardo Alexandre Batista Ng
+    </div>
+
+    <!-- Profile Identity Area -->
+    <div class="profile-area">
+        <div class="profile-photo-container">
+            <img src="your-image-url-here.jpg" alt="Student Photo" class="profile-photo">
+            <div class="profile-edit-icon">
+                <svg width="18" height="18" viewBox="0 0 18 18">
+                    <rect x="2" y="2" width="14" height="14" rx="2" fill="#fff" stroke="#ccc" stroke-width="1"/>
+                    <polygon points="5,13 13,5 14,6 6,14" fill="#f00"/>
+                    <rect x="7" y="11" width="4" height="2" fill="#00f"/>
+                </svg>
+            </div>
+        </div>
+        <div class="profile-info">
+            <div class="profile-name-row">
+                <span class="profile-name">Bernardo Alexandre Batista Ng</span>
+                <img class="profile-doc-icon" src="https://cdn-icons-png.flaticon.com/512/1828/1828884.png" alt="Document Icon">
+            </div>
+            <div class="profile-id"><a href="#">202303824</a></div>
+            <div class="profile-email-row">
+                <span class="profile-email-label">Email institucional</span>
+                <span class="profile-email"><a href="mailto:up202303824@edu.icbas.up.pt">up202303824@edu.icbas.up.pt</a></span>
+                <span class="profile-info-icon">i</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Data Boxes (Accordions) -->
+    <div class="data-box">
+        <div class="data-header">
+            <span class="data-header-bracket">[+]</span>
+            <span class="data-header-title">Dados Sociodemográficos</span>
+        </div>
+    </div>
+
+    <div class="data-box">
+        <div class="data-program-header">
+            <span>Mestrado Integrado em Medicina</span>
+            <img class="data-program-doc-icon" src="https://cdn-icons-png.flaticon.com/512/1828/1828884.png" alt="Document Icon">
+        </div>
+        <div class="data-subheader">Instituto de Ciências Biomédicas Abel Salazar</div>
+        <table class="data-table">
+            <tr>
+                <td class="data-label">Ano curricular atual:</td>
+                <td class="data-value">3</td>
+            </tr>
+            <tr>
+                <td class="data-label">Estado atual:</td>
+                <td class="data-value">A Frequentar</td>
+            </tr>
+            <tr>
+                <td class="data-label">Ano da primeira inscrição:</td>
+                <td class="data-value">2023/2024</td>
+            </tr>
+        </table>
+    </div>
+
+    <!-- Footer -->
+    <div class="footer">
+        Copyright 1996-2026 © Instituto de Ciências Biomédicas Abel Salazar <span class="pipe">|</span> Acessibilidade <span class="pipe">|</span> Índice A-Z<br>
+        Página gerada em: 2026-03-16 às 00:13:43 <span class="pipe">|</span> <a href="#">Política de Privacidade</a> <span class="pipe">|</span><br>
+        <a href="#">Política de Proteção de Dados Pessoais</a> <span class="pipe">|</span> <a href="#">Denúncias</a> <span class="pipe">|</span> <a href="#">Livro Amarelo</a><br>
+        Eletrónico
+    </div>
+
+    <footer>
+        Copyright 2026 © Aura Health Institute | Accessibility | A-Z Index <br>
+        Page generated on: 2026-03-16 at 00:13:43 | <b>Privacy Policy</b>
+    </footer>
+
+</body>
+</html>
